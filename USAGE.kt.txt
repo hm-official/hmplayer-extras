@@ -1,0 +1,18 @@
+// ===== অ্যাপে ব্যবহার (Activity/Compose) =====
+// settings.gradle.kts:   include(":hmplayer")
+// app/build.gradle.kts:  implementation(project(":hmplayer"))
+
+val hm = HMPlayer.create(context, HMPlayerConfig(preferredAudioLanguage = "bn"))
+
+// XML-এ androidx.media3.ui.PlayerView থাকলে:
+playerView.player = hm.player
+
+hm.onError = { e -> Log.e("HM", "Error: ${e.errorCodeName}") }
+hm.play("file:///storage/emulated/0/Movies/test.mkv")
+
+// ট্র্যাক বদল
+val audios = hm.audioTracks();  hm.selectAudio(audios[1].groupIndex)
+val subs   = hm.subtitleTracks(); hm.selectSubtitle(subs[0].groupIndex)
+
+// Activity বন্ধ হলে
+hm.release()
